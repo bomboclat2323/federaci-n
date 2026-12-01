@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFOP — Grayscale Structural Wireframe</title>
+  <title>CFOP — Structural Prototype &amp; Design Tokens (v0.2)</title>
+  <link rel="icon" type="image/png" href="assets/cfop_logo_star.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --gray-50: #f6f6f7;
-      --gray-100: #ececee;
-      --gray-200: #dcdce0;
-      --gray-400: #8e8e96;
+      --surface: #f5f6f8;
       --ink: #1a1a1a;
-      --muted: #666666;
+      --muted: #737373;
+      --muted-light: #b3b3b3;
+      --border: #e2e4e8;
+      --navy: #0d163c;
+      --slate: #1c2438;
+      --lime: #c6f886;
+      --sky: #b3d4ff;
     }
     * { box-sizing: border-box; }
     html { font-size: 16px; overflow-x: clip; }
@@ -24,7 +28,7 @@
       font-family: "Manrope", Arial, Helvetica, sans-serif;
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.48;
+      line-height: 1.45;
       overflow-x: clip;
     }
     .mono { font-family: "Fira Code", monospace; }
@@ -33,88 +37,98 @@
 
     .wrap-12 {
       width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      column-gap: 16px;
+      column-gap: 14px;
     }
 
-    /* Wireframe Status Bar */
-    .wip-bar {
-      background: #1a1a1a;
+    /* WIP Status Ribbon (20% Build Marker) */
+    .wip-ribbon {
+      background: #111;
       color: #fff;
       font-family: "Fira Code", monospace;
-      font-size: 10.5px;
+      font-size: 11px;
       padding: 5px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #333;
     }
-    .wip-tag {
-      background: #fff;
-      color: #1a1a1a;
+    .wip-badge {
+      background: var(--lime);
+      color: var(--ink);
       padding: 1px 6px;
       font-weight: 700;
+      border-radius: 2px;
     }
 
-    /* Monochrome Lo-Fi Controls (brand colors pending v0.2) */
-    .btn-dark {
+    /* Tag dot + basic buttons (v0.2 first-pass tokens) */
+    .tag-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .tag-dot::before {
+      content: "";
+      width: 6px; height: 6px;
+      background: currentColor;
+      display: inline-block;
+    }
+    .btn-lime {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       height: 38px;
       padding: 0 16px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 500;
+      border: none;
       border-radius: 2px;
-    }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 38px;
-      padding: 0 14px;
-      border: 1px solid var(--gray-200);
-      background: #fff;
+      background: var(--lime);
       color: var(--ink);
       font-size: 13.5px;
-      font-weight: 500;
-      border-radius: 2px;
+      font-weight: 600;
     }
-    .btn-outline.active { border-color: var(--ink); background: var(--ink); color: #fff; }
-
-    .tag-dot {
+    .btn-lime:hover { opacity: 0.9; }
+    .btn-sq {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 12px;
+      height: 40px;
+      padding: 0 14px 0 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
       font-weight: 500;
-      color: var(--muted);
     }
-    .tag-dot::before { content: ""; width: 6px; height: 6px; background: var(--ink); display: inline-block; }
-
-    .todo-note {
+    .btn-sq .sq {
+      width: 40px; height: 40px;
+      background: var(--lime);
+      color: var(--ink);
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .todo-pill {
       display: inline-block;
       font-family: "Fira Code", monospace;
       font-size: 11px;
-      color: var(--muted);
-      border: 1px dashed var(--gray-400);
-      background: var(--gray-50);
       padding: 3px 8px;
+      border: 1px dashed rgba(128,128,128,0.6);
+      border-radius: 2px;
+      opacity: 0.85;
     }
 
-    /* Grayscale Lo-Fi Image Placeholder */
-    .lofi-img {
+    /* Placeholder Photo Frame (no real photography integrated yet at 20%) */
+    .ph-box {
       position: relative;
-      background: var(--gray-100);
-      border: 1px solid var(--gray-200);
+      background: #eceef2;
+      border: 1px dashed #9aa1b2;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -122,149 +136,282 @@
       padding: 16px;
       overflow: hidden;
     }
-    .lofi-img svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .lofi-label {
+    .ph-box.dark {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.8);
+    }
+    .ph-box svg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .ph-label {
       position: relative;
       z-index: 2;
       font-family: "Fira Code", monospace;
       font-size: 11px;
-      background: rgba(255,255,255,0.92);
-      border: 1px solid var(--gray-200);
-      padding: 5px 10px;
+      background: rgba(255,255,255,0.88);
       color: var(--ink);
+      padding: 5px 9px;
+      border: 1px solid #c5c9d3;
+    }
+    .ph-box.dark .ph-label {
+      background: rgba(13,22,60,0.88);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
     }
 
-    /* Clean Grayscale Sticky Header */
+    /* Navbar (56px structure, simplified links without mega-dropdowns yet) */
     .nav-bar {
       position: sticky;
       top: 0;
-      z-index: 500;
       height: 56px;
-      background: rgba(255,255,255,0.97);
-      border-bottom: 1px solid var(--gray-200);
+      z-index: 500;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      padding: 0 16px;
       gap: 12px;
     }
-    .nav-brand { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted); }
-    .nav-links a.active { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
-    .nav-right { display: flex; align-items: center; gap: 8px; }
-    .lang-box { display: inline-flex; flex-shrink: 0; border: 1px solid var(--gray-200); border-radius: 2px; overflow: hidden; }
-    .lang-box button { border: none; background: #fff; padding: 4px 7px; font-size: 11px; font-weight: 600; color: var(--muted); }
-    .lang-box button.active { background: var(--ink); color: #fff; }
-
-    /* SEC 0: HERO (Grayscale lo-fi stage with real Manrope 50px scale) */
-    .hero {
-      background: var(--gray-50);
-      border-bottom: 1px solid var(--gray-200);
-      padding: 40px 0 64px;
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
     }
-    .hero-ph { grid-column: 1 / 13; height: 240px; margin-bottom: 32px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav-links a.active { text-decoration: underline; text-underline-offset: 5px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-box {
+      display: inline-flex;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .lang-box button {
+      border: none;
+      background: transparent;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .lang-box button.active { background: var(--lime); color: var(--ink); }
+
+    /* SEC 0: HERO (100svh navy wireframe-gradient stage, photography pending) */
+    .hero {
+      min-height: calc(100svh - 86px);
+      background: linear-gradient(160deg, var(--navy) 0%, #19244f 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 72px;
+    }
+    .hero-top-note { grid-column: 1 / 13; margin-bottom: 24px; }
+    .hero-ph { grid-column: 1 / 13; height: 220px; margin-bottom: 28px; }
     .hero-tag { grid-column: 1 / 4; padding-top: 8px; }
-    .hero-main { grid-column: 6 / 13; }
-    .hero-main h1 {
-      margin: 0 0 20px;
-      font-size: clamp(30px, 3.6vw, 48px);
+    .hero-h1 { grid-column: 7 / 13; }
+    .hero-h1 h1 {
+      margin: 0 0 22px 0;
+      font-size: clamp(32px, 3.8vw, 52px);
       font-weight: 400;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: -0.025em;
     }
 
-    /* SEC 1: ABOUT US */
-    .sec { padding: 72px 0; border-bottom: 1px solid var(--gray-200); background: #fff; }
-    .about-left { grid-column: 1 / 5; position: sticky; top: 76px; align-self: start; }
-    .about-left h2 {
-      margin: 14px 0 10px;
-      font-size: clamp(30px, 3.3vw, 44px);
+    /* SEC 1: ABOUT US (Two-tone sticky + 2x 3:4 portrait placeholders) */
+    .about-sec { padding: 88px 0; background: #fff; border-bottom: 1px solid var(--border); }
+    .about-sticky { grid-column: 1 / 5; position: sticky; top: 80px; align-self: start; }
+    .about-sticky h2 {
+      margin: 16px 0 12px 0;
+      font-size: clamp(34px, 3.6vw, 48px);
       font-weight: 400;
-      line-height: 1.05;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+    }
+    .about-sticky h2 span { display: block; color: var(--muted-light); }
+    .about-right { grid-column: 7 / 13; }
+    .about-p { font-size: 14px; color: var(--muted); max-width: 480px; margin: 0 0 14px; }
+    .portraits-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 32px 0;
+    }
+    .portrait-cap { font-size: 13px; margin-top: 8px; font-weight: 500; }
+    .story-lead { font-size: 19px; line-height: 1.3; margin: 0 0 14px; max-width: 520px; }
+
+    /* SEC 2: CAROUSEL (Navy stage + real lime circular arrows, photo pending) */
+    .carousel-sec { padding: 24px 16px; background: #fff; }
+    .carousel-box {
+      background: var(--slate);
+      color: #fff;
+      border-radius: 3px;
+      padding: 20px 22px 42px;
+    }
+    .carousel-top {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.28);
+      margin-bottom: 28px;
+    }
+    .c-tag { grid-column: 1 / 4; }
+    .c-count { grid-column: 4 / 6; font-size: 13.5px; }
+    .c-arrows { grid-column: 11 / 13; display: flex; justify-content: flex-end; gap: 8px; }
+    .circle-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .c-left { grid-column: 1 / 6; }
+    .c-left h3 { margin: 0 0 12px; font-size: clamp(26px, 2.8vw, 38px); font-weight: 400; line-height: 1.1; }
+    .c-left p { font-size: 14px; color: rgba(255,255,255,0.8); margin: 0 0 20px; }
+    .c-right { grid-column: 7 / 13; }
+
+    /* SEC 3: OUR COMMITMENTS */
+    .commit-sec { background: #141926; color: #fff; padding: 84px 0; }
+    .commit-tag { grid-column: 1 / 4; }
+    .commit-body { grid-column: 4 / 13; }
+    .commit-body h2 {
+      margin: 0 0 20px;
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 400;
+      line-height: 1.14;
       letter-spacing: -0.02em;
     }
-    .about-left h2 span { display: block; color: var(--gray-400); }
-    .about-right { grid-column: 7 / 13; }
-    .body-p { font-size: 14.5px; color: var(--muted); max-width: 500px; margin: 0 0 14px; }
-    .portraits-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
-    .cap { font-size: 12.5px; margin-top: 7px; color: var(--muted); }
-    .lead-p { font-size: 19px; line-height: 1.32; margin: 0 0 16px; max-width: 520px; }
 
-    /* SEC 2: CAROUSEL LO-FI */
-    .box-frame { border: 1px solid var(--gray-200); background: var(--gray-50); padding: 20px; border-radius: 2px; }
-    .carousel-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--gray-200);
-    }
-
-    /* SEC 3: COMMITMENTS LO-FI */
-    .commit-sec { background: #26262a; color: #fff; padding: 72px 0; }
-    .commit-sec .tag-dot { color: #ccc; }
-    .commit-sec .tag-dot::before { background: #fff; }
-
-    /* SEC 4: WHAT WE DO (5-tab grayscale index) */
-    .what-tabs { margin-top: 24px; }
+    /* SEC 4: WHAT WE DO (5-item hairline index + 1 placeholder frame) */
+    .what-sec { background: #fff; padding: 88px 0; border-bottom: 1px solid var(--border); }
+    .what-tag { grid-column: 1 / 4; }
+    .what-mid { grid-column: 4 / 8; padding-right: 24px; }
+    .what-mid h3 { margin: 0 0 12px; font-size: 26px; font-weight: 400; line-height: 1.15; }
+    .what-mid p { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+    .what-tabs { margin-top: 28px; }
     .what-tab {
-      display: block; width: 100%; text-align: left; background: transparent;
-      border: none; border-top: 1px solid var(--gray-200); padding: 12px 0;
-      font-size: 14px; color: var(--gray-400);
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      padding: 13px 0;
+      font-size: 14.5px;
+      color: var(--muted-light);
+      position: relative;
     }
-    .what-tab:last-child { border-bottom: 1px solid var(--gray-200); }
+    .what-tab:last-child { border-bottom: 1px solid var(--border); }
     .what-tab.active { color: var(--ink); font-weight: 600; border-top-color: var(--ink); }
+    .what-right { grid-column: 8 / 13; }
 
-    /* SEC 5: IMPACT LO-FI */
-    .impact-band { background: #f2f2f4; padding: 52px 0; border-bottom: 1px solid var(--gray-200); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .kpi-num { font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -0.02em; }
-    .kpi-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    /* SEC 5: OUR IMPACT (Static dark bands v0.2, sticky 100vh + count-up pending) */
+    .impact-band {
+      background: #171d2c;
+      color: #fff;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .imp-rule { grid-column: 1 / 10; border-top: 1px solid rgba(255,255,255,0.4); margin-bottom: 18px; }
+    .imp-tag { grid-column: 1 / 4; }
+    .imp-metrics { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .imp-num { font-size: clamp(34px, 3.4vw, 48px); font-weight: 400; letter-spacing: -0.02em; }
+    .imp-desc { font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 6px; max-width: 240px; }
 
-    /* SEC 7: CLOCKS */
-    .clocks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-    .clock-item { padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
-    .clock-city { font-size: 13.5px; font-weight: 600; }
+    /* SEC 6 & 7: COLLABORATE + LOCATION CLOCKS */
+    .collab-sec { padding: 84px 0; background: #fff; border-bottom: 1px solid var(--border); }
+    .collab-left { grid-column: 1 / 6; }
+    .collab-left h3 { margin: 16px 0 0; font-size: clamp(34px, 3.6vw, 48px); font-weight: 400; line-height: 1.04; }
+    .collab-left h3 span { display: block; color: var(--muted-light); }
+    .collab-right { grid-column: 7 / 13; }
+
+    .loc-sec { padding: 76px 0; background: #fff; }
+    .loc-left { grid-column: 1 / 6; }
+    .loc-right { grid-column: 7 / 13; }
+    .clocks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-bottom: 28px; }
+    .clock-item { padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .clock-city { font-size: 14px; font-weight: 500; }
     .clock-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    /* FOOTER */
-    .lofi-footer { background: #1f1f22; color: #e5e5e5; padding: 52px 0 28px; }
-    .ft-cols { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 13px; }
-    .ft-cols h4 { margin: 0 0 10px; font-size: 11px; text-transform: uppercase; color: #999; letter-spacing: 0.04em; }
-    .ft-cols ul { list-style: none; padding: 0; margin: 0; }
-    .ft-cols li { margin-bottom: 6px; }
+    /* FOOTER (#0d163c Navy foundation) */
+    .hl-footer { background: var(--navy); color: #fff; padding: 60px 0 28px; }
+    .ft-left { grid-column: 1 / 6; }
+    .ft-right { grid-column: 7 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 13.5px; }
+    .ft-right h4 { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+    .ft-right ul { list-style: none; padding: 0; margin: 0; }
+    .ft-right li { margin-bottom: 6px; }
+    .ft-bot {
+      grid-column: 1 / -1;
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
     /* INNER VIEWS */
     .view { display: none; }
     .view.active { display: block; }
-    .sub-head { background: #26262a; color: #fff; padding: 54px 0 42px; }
-    .sub-head h1 { grid-column: 1 / 12; margin: 8px 0; font-size: clamp(28px, 3.2vw, 40px); font-weight: 400; }
-    .sub-head p { grid-column: 1 / 9; margin: 0; color: #cccccc; font-size: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
-    th, td { border: 1px solid var(--gray-200); padding: 10px 12px; text-align: left; }
-    th { background: var(--gray-50); font-weight: 600; }
+    .sub-head { background: var(--navy); color: #fff; padding: 64px 0 48px; }
+    .sub-head h1 { grid-column: 1 / 12; margin: 12px 0 8px; font-size: clamp(30px, 3.4vw, 44px); font-weight: 400; }
+    .sub-head p { grid-column: 1 / 9; margin: 0; color: rgba(255,255,255,0.78); font-size: 14.5px; }
+    .sub-body { padding: 56px 0 80px; background: #fff; }
+    .card { border: 1px solid var(--border); padding: 20px; border-radius: 2px; background: #fff; }
+    .table-wrap { grid-column: 1 / -1; border: 1px solid var(--border); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: #f5f6f8; text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    .f-btn { border: 1px solid var(--border); background: #fff; padding: 7px 12px; font-size: 13px; border-radius: 2px; }
+    .f-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .hero-tag, .hero-main, .about-left, .about-right, .ft-cols,
-      [style*="grid-column: 1 / 5"], [style*="grid-column: 1 / 6"], [style*="grid-column: 4 / 8"],
-      [style*="grid-column: 4 / 13"], [style*="grid-column: 7 / 13"], [style*="grid-column: 8 / 13"] {
-        grid-column: 1 / -1 !important;
-      }
-      .about-left { position: static; margin-bottom: 24px; }
-      .portraits-row, .kpi-grid, .clocks-grid, .ft-cols { grid-template-columns: 1fr; }
+      .hero-tag, .hero-h1, .about-sticky, .about-right, .c-tag, .c-count, .c-arrows, .c-left, .c-right,
+      .commit-tag, .commit-body, .what-tag, .what-mid, .what-right, .imp-tag, .imp-metrics,
+      .collab-left, .collab-right, .loc-left, .loc-right, .ft-left, .ft-right { grid-column: 1 / -1; }
+      .about-sticky { position: static; margin-bottom: 24px; }
+      .portraits-row, .imp-metrics, .clocks-grid, .ft-right { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .nav-right .btn-dark { display: none; }
+      .nav-right .btn-lime { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="wip-bar">
-    <div><span class="wip-tag">WIREFRAME</span> CFOP v0.1 — Grayscale Lo-Fi Layout &amp; Manrope Typography Pass (Brand Palette &amp; Media Pending)</div>
-    <div class="mono">Next: React/Vite Milestone 2</div>
+  <!-- WIP PROGRESS RIBBON -->
+  <div class="wip-ribbon">
+    <div><span class="wip-badge">BUILD 20%</span> CFOP v0.2 — Design Tokens + Grid Foundation (Photography, Sticky Scroll &amp; Preloader Pending)</div>
+    <div class="mono">Stage 2 · Verified CFOP Content &amp; Brand Mark</div>
   </div>
 
+  <!-- NAVBAR (56px, tokens applied, mega-dropdowns pending) -->
   <header class="nav-bar">
-    <a class="nav-brand" onclick="go('home')">CFOP <span class="mono" style="font-weight:400; font-size:11px; color:var(--muted);">[draft]</span></a>
+    <a class="nav-logo" onclick="go('home')">
+      <img src="assets/cfop_logo_star.png" alt="CFOP Logo" style="height:28px; width:auto; display:block;" />
+      <span>CFOP</span>
+    </a>
+
     <nav class="nav-links" id="navLinks">
       <a onclick="go('whatwedo')" data-v="whatwedo">What We Do</a>
       <a onclick="go('about')" data-v="about">About Us</a>
@@ -273,91 +420,98 @@
       <a onclick="go('events')" data-v="events">Events</a>
       <a onclick="go('contacts')" data-v="contacts">Contact</a>
     </nav>
+
     <div class="nav-right">
       <div class="lang-box">
         <button class="active" onclick="setLang('en',this)">EN</button>
         <button onclick="setLang('pl',this)">PL</button>
         <button onclick="setLang('cs',this)">CZ</button>
       </div>
-      <button class="btn-outline" onclick="go('portal')">Extranet</button>
-      <button class="btn-dark" onclick="go('membership')">→ Get Involved</button>
+      <button class="f-btn" onclick="go('portal')">Extranet</button>
+      <button class="btn-lime" onclick="go('membership')">→ Get Involved</button>
     </div>
   </header>
 
+  <!-- ==================== VIEW: HOME ==================== -->
   <main id="view-home" class="view active">
 
     <!-- HERO -->
     <section class="hero">
       <div class="wrap-12">
-        <div class="lofi-img hero-ph">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.5"/></svg>
-          <div class="lofi-label">[HERO MEDIA SLOT: hero_cieszyn_civic.jpg | Brand Theme Pending]</div>
+        <div class="hero-top-note">
+          <span class="todo-pill">[20% STAGE] Navy palette + Manrope 52px scale applied · [TODO: Full-bleed twilight bridge photo + 4-layer preloader]</span>
+        </div>
+        <div class="ph-box dark hero-ph">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.4"/><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.4"/></svg>
+          <div class="ph-label">[HERO MEDIA SLOT: hero_cieszyn_civic.jpg | 100svh full-bleed background]</div>
         </div>
         <div class="hero-tag"><span class="tag-dot">Welcome</span></div>
-        <div class="hero-main">
+        <div class="hero-h1">
           <h1 id="heroH1">Building Cieszyn’s civic future. One NGO, one social enterprise, one partnership at a time.</h1>
-          <button class="btn-dark" onclick="document.getElementById('whatSec').scrollIntoView({behavior:'smooth'})">→ What We Do</button>
+          <button class="btn-sq" onclick="document.getElementById('whatSec').scrollIntoView({behavior:'smooth'})">
+            <span class="sq">→</span><span>What We Do</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ABOUT US -->
-    <section class="sec">
+    <section class="about-sec">
       <div class="wrap-12">
-        <div class="about-left">
+        <div class="about-sticky">
           <span class="tag-dot">About Us</span>
           <h2>Cieszyn Silesia<span>NGO Federation</span></h2>
-          <span class="todo-note">[Sticky left col enabled]</span>
+          <span class="todo-pill">[Sticky Left Active · Photos Pending]</span>
         </div>
+
         <div class="about-right">
-          <p class="body-p">Cieszyn Federation of NGOs and Social Economy Entities (CFOP) holds a strong, established role as a regional umbrella organization integrating non-profit entities and social enterprises across Cieszyn Silesia.</p>
-          <p class="body-p">Positioned in the Polish–Czech cross-border ecosystem, CFOP connects civil society, social economy actors, public authorities, and local businesses around entrepreneurship, social innovation, and capacity building.</p>
+          <p class="about-p">Cieszyn Federation of NGOs and Social Economy Entities (CFOP) holds a strong, established role as a regional umbrella organization integrating non-profit entities and social enterprises across Cieszyn Silesia.</p>
+          <p class="about-p">Positioned in the Polish–Czech cross-border ecosystem, CFOP connects civil society, social economy actors, public authorities, and local businesses around entrepreneurship, social innovation, and capacity building.</p>
 
           <div class="portraits-row">
             <div>
-              <div class="lofi-img" style="aspect-ratio:3/4;">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.7"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.7"/></svg>
-                <div class="lofi-label">[3:4 PORTRAIT]<br>about_chair_portrait.jpg</div>
+              <div class="ph-box" style="aspect-ratio:3/4;">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
+                <div class="ph-label">[3:4 PORTRAIT]<br>about_chair_portrait.jpg</div>
               </div>
-              <div class="cap">Petr Kantor — Statutory Chairman</div>
+              <div class="portrait-cap">Petr Kantor — Statutory Chairman</div>
             </div>
             <div>
-              <div class="lofi-img" style="aspect-ratio:3/4;">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.7"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.7"/></svg>
-                <div class="lofi-label">[3:4 PORTRAIT]<br>about_coordinator_portrait.jpg</div>
+              <div class="ph-box" style="aspect-ratio:3/4;">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
+                <div class="ph-label">[3:4 PORTRAIT]<br>about_coordinator_portrait.jpg</div>
               </div>
-              <div class="cap">Cross-Border NGO &amp; Social Economy Team</div>
+              <div class="portrait-cap">Cross-Border NGO &amp; Social Economy Team</div>
             </div>
           </div>
 
-          <p class="lead-p">Today, that cross-border network operates as a strategic regional hub linking NGOs, social enterprises, educators, and SMEs on both sides of the Olza river.</p>
-          <button class="btn-outline" onclick="go('about')">→ Our Story</button>
+          <p class="story-lead">Today, that cross-border network operates as a strategic regional hub — linking NGOs, social enterprises, educators, and SMEs on both sides of the Olza river.</p>
+          <button class="btn-sq" onclick="go('about')"><span class="sq">→</span><span>Our Story</span></button>
         </div>
       </div>
     </section>
 
     <!-- FEATURED CAROUSEL -->
-    <section class="sec">
-      <div class="wrap-12">
-        <div class="box-frame" style="grid-column:1 / -1;">
-          <div class="carousel-head">
-            <span class="tag-dot">Featured Initiative · <span class="mono" id="cCount" style="margin-left:6px;">01 / 04</span></span>
-            <div style="display:flex; gap:6px;">
-              <button class="btn-outline" onclick="moveSlide(-1)">‹ Prev</button>
-              <button class="btn-outline" onclick="moveSlide(1)">Next ›</button>
-            </div>
+    <section class="carousel-sec">
+      <div class="carousel-box">
+        <div class="carousel-top">
+          <div class="c-tag"><span class="tag-dot">Featured Initiative</span></div>
+          <div class="c-count mono" id="cCount">01 / 04</div>
+          <div class="c-arrows">
+            <button class="circle-btn" onclick="moveSlide(-1)" aria-label="Previous">‹</button>
+            <button class="circle-btn" onclick="moveSlide(1)" aria-label="Next">›</button>
           </div>
-          <div class="wrap-12" style="padding:0; align-items:center;">
-            <div style="grid-column:1 / 6;">
-              <h3 id="cTitle" style="margin:0 0 10px; font-size:26px; font-weight:400;">Shaping Cieszyn’s Cross-Border Social Economy Charter.</h3>
-              <p id="cDesc" class="body-p">Connecting municipal leaders, NGOs, and social enterprises in Cieszyn and Český Těšín around shared procurement standards.</p>
-              <button class="btn-dark" onclick="go('membership')">→ Apply Here</button>
-            </div>
-            <div style="grid-column:7 / 13;">
-              <div class="lofi-img" style="height:220px;">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.6"/></svg>
-                <div class="lofi-label" id="cImg">[SLIDE IMG: featured_charter_dusk.jpg]</div>
-              </div>
+        </div>
+        <div class="wrap-12" style="padding:0; align-items:center;">
+          <div class="c-left">
+            <h3 id="cTitle">ECOPRENEUR — Ethical Digital Entrepreneurship (Visegrad Fund #22620376).</h3>
+            <p id="cDesc">Cross-border project with Laniakea, o.p.s. (01/10/2026–31/01/2027), uniting 40 Polish &amp; Czech youth and 4 youth leaders around ethical digital startups and sustainability.</p>
+            <button class="btn-sq" onclick="go('events')"><span class="sq">→</span><span>Explore Project</span></button>
+          </div>
+          <div class="c-right">
+            <div class="ph-box dark" style="height:260px;">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/></svg>
+              <div class="ph-label" id="cImg">[SLIDE PHOTO: featured_ecopreneur_bootcamp.jpg]</div>
             </div>
           </div>
         </div>
@@ -367,89 +521,106 @@
     <!-- OUR COMMITMENTS -->
     <section class="commit-sec">
       <div class="wrap-12">
-        <div style="grid-column:1 / 4;"><span class="tag-dot">Our Commitments</span></div>
-        <div style="grid-column:4 / 13;">
-          <h2 style="margin:0 0 16px; font-size:clamp(24px, 3vw, 38px); font-weight:400; line-height:1.15;">Grounded in cooperation. Focused on communities. Fuelled by social innovation. CFOP exists to empower Cieszyn Silesia’s civic ecosystem today, tomorrow, and for decades to come.</h2>
-          <span class="todo-note" style="background:#333; color:#ddd; border-color:#777;">[TODO: Dark conference banner image]</span>
+        <div class="commit-tag"><span class="tag-dot">Our Commitments</span></div>
+        <div class="commit-body">
+          <h2>Grounded in cooperation. Focused on communities. Fuelled by social innovation. CFOP exists to empower Cieszyn Silesia’s civic ecosystem today, tomorrow, and for decades to come.</h2>
+          <span class="todo-pill">[TODO: Full-bleed banner_crossborder_collab.jpg + scroll parallax]</span>
         </div>
       </div>
     </section>
 
     <!-- WHAT WE DO -->
-    <section class="sec" id="whatSec">
+    <section class="what-sec" id="whatSec">
       <div class="wrap-12">
-        <div style="grid-column:1 / 4;"><span class="tag-dot">What we do</span></div>
-        <div style="grid-column:4 / 8; padding-right:20px;">
-          <h3 id="wTitle" style="margin:0 0 10px; font-size:24px; font-weight:400; line-height:1.18;">Advocacy &amp; operational standards strengthen the voice of every member organization.</h3>
-          <p id="wDesc" class="body-p">Developing cooperation standards, building a credible public image for NGOs, and defending member interests before municipal authorities.</p>
-          <button class="btn-outline" onclick="go('whatwedo')">→ More Information</button>
+        <div class="what-tag"><span class="tag-dot">What we do</span></div>
+        <div class="what-mid">
+          <h3 id="wTitle">Social integration, mental health, and crisis support across Cieszyn.</h3>
+          <p id="wDesc">Supporting adults in crisis (25–65+) through member organizations such as Klub Abstynentów „Familia” (therapy, DDA, Al-Anon, AA), „Więź”, and PSONI Koło w Cieszynie.</p>
+          <button class="btn-sq" onclick="go('whatwedo')"><span class="sq">→</span><span>More Information</span></button>
+
           <div class="what-tabs">
-            <button class="what-tab active" onclick="pickWhat(0,this)">Advocacy &amp; Standards</button>
-            <button class="what-tab" onclick="pickWhat(1,this)">Cross-Border PL–CZ</button>
-            <button class="what-tab" onclick="pickWhat(2,this)">Social Economy</button>
-            <button class="what-tab" onclick="pickWhat(3,this)">Digital Skills &amp; Training</button>
-            <button class="what-tab" onclick="pickWhat(4,this)">Legislation &amp; Transparency</button>
+            <button class="what-tab active" onclick="pickWhat(0,this)">Social Integration &amp; Health</button>
+            <button class="what-tab" onclick="pickWhat(1,this)">Social Economy &amp; Employment</button>
+            <button class="what-tab" onclick="pickWhat(2,this)">Digital &amp; Civic Activation</button>
+            <button class="what-tab" onclick="pickWhat(3,this)">Systemic Support &amp; Advocacy</button>
           </div>
         </div>
-        <div style="grid-column:8 / 13;">
-          <div class="lofi-img" style="aspect-ratio:3/4; max-height:440px;">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.6"/></svg>
-            <div class="lofi-label" id="wImg">[3:4 PILLAR SLOT: pillar_1_advocacy.jpg]</div>
+        <div class="what-right">
+          <div class="ph-box" style="aspect-ratio:3/4; max-height:480px;">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
+            <div class="ph-label" id="wImg">[3:4 PILLAR SLOT: pillar_1_social_integration.jpg]<br>[TODO: 440vh rising photo stack]</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- OUR IMPACT -->
+    <!-- OUR IMPACT (3 KPI bands, sticky scroll + count-up pending) -->
     <section class="impact-band">
       <div class="wrap-12">
-        <div style="grid-column:1 / 4;"><span class="tag-dot">Our Impact</span><br><br><span class="todo-note">[Lo-fi KPI blocks]</span></div>
-        <div style="grid-column:4 / 13;">
-          <div class="kpi-grid">
-            <div><div class="kpi-num">48+</div><div class="kpi-desc">Member NGOs &amp; social enterprises united across Cieszyn Silesia.</div></div>
-            <div><div class="kpi-num">12</div><div class="kpi-desc">Years representing non-profit interests (KRS 0000547004).</div></div>
-            <div><div class="kpi-num">2</div><div class="kpi-desc">Border nations bridged daily across Poland and Czechia.</div></div>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--gray-200); margin:24px 0;">
-          <div class="kpi-grid">
-            <div><div class="kpi-num">650+</div><div class="kpi-desc">NGO coordinators &amp; educators trained in capacity labs.</div></div>
-            <div><div class="kpi-num">1.4M€+</div><div class="kpi-desc">Regional &amp; European grant value mobilized for local NGOs.</div></div>
-            <div><div class="kpi-num">100%</div><div class="kpi-desc">Open statutory governance &amp; bilingual PL–CZ–EN resources.</div></div>
-          </div>
-          <div style="margin-top:20px;"><button class="btn-outline" onclick="go('docs')">→ View All Stats</button></div>
+        <div class="imp-rule"></div>
+        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 1/3 · Photo + Count-up TBD]</span></div>
+        <div class="imp-metrics">
+          <div><div class="imp-num">17</div><div class="imp-desc">Documented member NGOs &amp; social economy entities in Cieszyn Silesia.</div></div>
+          <div><div class="imp-num">8</div><div class="imp-desc">Official statutory objectives covering advocacy, standards, legislation &amp; cooperation.</div></div>
+          <div><div class="imp-num">2</div><div class="imp-desc">Cross-border nations connected in the Polish–Czech Euroregion.</div></div>
         </div>
       </div>
     </section>
 
-    <!-- COLLABORATE -->
-    <section class="sec">
+    <section class="impact-band">
       <div class="wrap-12">
-        <div style="grid-column:1 / 6;">
+        <div class="imp-rule"></div>
+        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 2/3 · Photo + Count-up TBD]</span></div>
+        <div class="imp-metrics">
+          <div><div class="imp-num">4</div><div class="imp-desc">Core PIF activity pillars: Social Integration, Social Economy, Digital Activation &amp; Systemic Support.</div></div>
+          <div><div class="imp-num">40</div><div class="imp-desc">Polish &amp; Czech youth in the ECOPRENEUR Bootcamp in Cieszyn (#22620376).</div></div>
+          <div><div class="imp-num">4</div><div class="imp-desc">Key target groups: adults in crisis, job seekers, women/seniors 50+, NGO professionals.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-band">
+      <div class="wrap-12">
+        <div class="imp-rule"></div>
+        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><button class="btn-sq" onclick="go('docs')"><span class="sq">→</span><span>View All Stats</span></button></div>
+        <div class="imp-metrics">
+          <div><div class="imp-num" style="font-size:clamp(26px,2.8vw,38px);">E10424424</div><div class="imp-desc">Official Erasmus+ Organization ID (OID) for European partnerships.</div></div>
+          <div><div class="imp-num">2</div><div class="imp-desc">Consortium partners in Visegrad Fund ECOPRENEUR: Laniakea, o.p.s. (CZ) &amp; CFOPPES (PL).</div></div>
+          <div><div class="imp-num" style="font-size:clamp(26px,2.8vw,38px);">0000547004</div><div class="imp-desc">Public KRS registry number · NIP 5482668985 · Non-profit, non-VAT payer.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORATE WITH US -->
+    <section class="collab-sec">
+      <div class="wrap-12">
+        <div class="collab-left">
           <span class="tag-dot">Join our mission</span>
-          <h3 style="margin:14px 0 0; font-size:36px; font-weight:400; line-height:1.05;">Collaborate<br><span style="color:var(--gray-400);">With Us</span></h3>
+          <h3><span style="color:var(--ink);">Collaborate</span><span>With Us</span></h3>
         </div>
-        <div style="grid-column:7 / 13;">
-          <p class="lead-p">Over the years, CFOP has united non-profits, social enterprises, and business partners to strengthen entrepreneurial competences and social innovation.</p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="btn-dark" onclick="go('membership')">→ Get Involved</button>
-            <button class="btn-outline" onclick="go('whatwedo')">→ Our Mission</button>
+        <div class="collab-right">
+          <p class="story-lead">Over the years, CFOP has united non-profits, social enterprises, and business partners to strengthen entrepreneurial competences and social innovation.</p>
+          <p class="about-p">Whether you represent an NGO, a Czech partner school, a municipality, or a social enterprise, your involvement extends our reach.</p>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:20px;">
+            <button class="btn-lime" onclick="go('membership')">→ Get Involved</button>
+            <button class="btn-sq" onclick="go('whatwedo')"><span class="sq">→</span><span>Our Mission</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LOCATION + CLOCKS -->
-    <section class="sec">
+    <!-- LOCATION DETAILS + LIVE CLOCKS -->
+    <section class="loc-sec">
       <div class="wrap-12">
-        <div style="grid-column:1 / 6;">
+        <div class="loc-left">
           <span class="tag-dot">Location Details</span>
-          <p class="body-p" style="margin-top:12px;">Operating across the Polish–Czech Euroregion of Cieszyn Silesia.</p>
-          <div class="lofi-img" style="width:240px; height:130px; margin-top:14px;">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#c8c8cf" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#c8c8cf" stroke-width="0.6"/></svg>
-            <div class="lofi-label">[HUB CARD SLOT]</div>
+          <p class="about-p" style="margin-top:14px;">Operating across the Polish–Czech Euroregion of Cieszyn Silesia and European partner networks.</p>
+          <div class="ph-box" style="width:250px; height:140px; margin-top:18px;">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
+            <div class="ph-label">[HUB CARD SLOT: PL–CZ Flag SVG]</div>
           </div>
         </div>
-        <div style="grid-column:7 / 13;">
+        <div class="loc-right">
           <div class="clocks-grid">
             <div class="clock-item"><div class="clock-city">Cieszyn (PL)</div><div class="clock-time mono" data-tz="Europe/Warsaw">--:--:--</div></div>
             <div class="clock-item"><div class="clock-city">Český Těšín (CZ)</div><div class="clock-time mono" data-tz="Europe/Prague">--:--:--</div></div>
@@ -461,42 +632,181 @@
     </section>
   </main>
 
-  <!-- INNER VIEWS -->
+  <!-- ==================== INNER SPA VIEWS ==================== -->
   <main id="view-about" class="view">
-    <section class="sub-head"><div class="wrap-12"><h1>Governance, Mission &amp; Statutory Bodies</h1><p>CFOP — KRS 0000547004 · NIP 5482668985 · ul. Wałowa 4, 43-400 Cieszyn, Poland</p></div></section>
-    <section class="sec"><div class="wrap-12"><div style="grid-column:1/-1; overflow-x:auto;"><table>
-      <thead><tr><th>Organ</th><th>Role</th><th>Full Name</th></tr></thead>
-      <tbody>
-        <tr><td>Statutory Board</td><td>Chairman</td><td>Petr Kantor</td></tr>
-        <tr><td>Statutory Board</td><td>Vicechairman</td><td>Aleksander Górny</td></tr>
-        <tr><td>Statutory Board</td><td>Member</td><td>Joanna Brenicka</td></tr>
-        <tr><td>Supervisory Board</td><td>Chairman</td><td>Bartosz Tyrna</td></tr>
-        <tr><td>Supervisory Board</td><td>Member</td><td>Mariusz Waldemar Andrukiewicz</td></tr>
-      </tbody>
-    </table></div></div></section>
+    <section class="sub-head"><div class="wrap-12"><h1>Governance, Mission &amp; Statutory Bodies</h1><p>CFOPPES — KRS 0000547004 · NIP 5482668985 · OID E10424424 · ul. Wałowa 4, 43-400 Cieszyn, Poland</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Organ</th><th>Role</th><th>Full Name / Contact</th></tr></thead>
+        <tbody>
+          <tr><td>Statutory Board</td><td>Chairman</td><td>Petr Kantor (kantor@askcr.cz · +48 608 031 289)</td></tr>
+          <tr><td>Statutory Board</td><td>Vicechairman</td><td>Aleksander Górny</td></tr>
+          <tr><td>Statutory Board</td><td>Member</td><td>Joanna Brenicka</td></tr>
+          <tr><td>Supervisory Board</td><td>Chairman</td><td>Bartosz Tyrna</td></tr>
+          <tr><td>Supervisory Board</td><td>Member</td><td>Mariusz Waldemar Andrukiewicz</td></tr>
+          <tr><td>Supervisory Board</td><td>Member</td><td>Anna Marszałek</td></tr>
+          <tr><td>Project Management (PIF)</td><td>Project Manager</td><td>Marek Konieczny (markenedo@gmail.com)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap" style="margin-top:24px;"><table>
+        <thead><tr><th>Key Experts &amp; Member Leaders (Erasmus+ PIF 2026)</th><th>Organization</th><th>Domain</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Anna Marszałek</strong></td><td>Klub Abstynentów „Familia”</td><td>Addiction therapy, DDA / Al-Anon / AA, social reintegration</td></tr>
+          <tr><td><strong>Mariusz Waldemar Andrukiewicz</strong></td><td>„Być Razem” (Association &amp; Foundation)</td><td>Social entrepreneurship, WellDone brand, vocational inclusion</td></tr>
+          <tr><td><strong>Roma Rojowska</strong></td><td>Klub Kobiet Kreatywnych</td><td>17+ years in women &amp; senior activation, Erasmus+ adult education, media &amp; IT tools</td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
   </main>
 
-  <main id="view-whatwedo" class="view"><section class="sub-head"><div class="wrap-12"><h1>What We Do</h1><p>Five federation pillars across advocacy, social economy, cross-border PL–CZ cooperation, training, and transparency.</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/-1;">01. Cooperation &amp; Standards · 02. Social Economy · 03. Cross-Border PL–CZ · 04. Digital Skills &amp; AI Labs · 05. Legislation &amp; Transparency</div></div></section></main>
-  <main id="view-members" class="view"><section class="sub-head"><div class="wrap-12"><h1>Member NGOs &amp; Partners</h1><p>Filterable directory of Polish and Czech member entities.</p></div></section><section class="sec"><div class="wrap-12"><div style="grid-column:1/-1; display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;"><button class="btn-outline active" onclick="filterMem('all',this)">All</button><button class="btn-outline" onclick="filterMem('NGO',this)">NGOs</button><button class="btn-outline" onclick="filterMem('Social Enterprise',this)">Social Enterprises</button><button class="btn-outline" onclick="filterMem('CZ Cross-Border Partner',this)">CZ Partners</button></div><div style="grid-column:1/-1; overflow-x:auto;"><table><thead><tr><th>Organization</th><th>Category</th><th>City</th><th>Activity</th></tr></thead><tbody id="memBody"></tbody></table></div></div></section></main>
-  <main id="view-membership" class="view"><section class="sub-head"><div class="wrap-12"><h1>Become a Federation Member</h1><p>Membership fees and application form.</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/6;"><h3>Annual Fee Tiers</h3><p class="body-p">Ordinary NGO: 300 PLN/yr · Social Enterprise: 450 PLN/yr · Cross-Border Partner: 100 EUR/yr</p></div><div class="box-frame" style="grid-column:7/13;"><h3>Application Form</h3><input placeholder="Organization name" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--gray-200);" /><input placeholder="Contact email" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--gray-200);" /><button class="btn-dark" onclick="alert('Submitted (v0.15)')">→ Submit Application</button></div></div></section></main>
-  <main id="view-docs" class="view"><section class="sub-head"><div class="wrap-12"><h1>Documents, Legislation &amp; Impact Data</h1><p>Statutes, reports, and chart placeholders.</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/-1; margin-bottom:16px;"><span class="todo-note">[TODO: SVG Donut &amp; Bar charts]</span></div><div style="grid-column:1/-1; overflow-x:auto;"><table><thead><tr><th>Title</th><th>Category</th><th>Format</th></tr></thead><tbody><tr><td>CFOP Federation Statutes</td><td>Statutes</td><td>PDF · 410 kB</td></tr><tr><td>Annual Transparency Report 2025</td><td>Statutes</td><td>PDF · 2.2 MB</td></tr></tbody></table></div></div></section></main>
-  <main id="view-events" class="view"><section class="sub-head"><div class="wrap-12"><h1>Events, Workshops &amp; Press Room</h1><p>Upcoming PL–CZ workshops and press assets.</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/-1;">28 Nov 2026 · Český Těšín — PL–CZ NGO Digital &amp; AI Lab</div></div></section></main>
-  <main id="view-portal" class="view"><section class="sub-head"><div class="wrap-12"><h1>Member Area (Extranet)</h1><p>Restricted workspace for CFOP member entities.</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/6;"><input placeholder="member@ngo-cieszyn.org" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--gray-200);" /><button class="btn-dark" onclick="alert('Extranet preview (v0.15)')">→ Enter Extranet</button></div></div></section></main>
-  <main id="view-contacts" class="view"><section class="sub-head"><div class="wrap-12"><h1>Contacts &amp; Legal Registry</h1><p>ul. Wałowa 4, 43-400 Cieszyn, Poland · cfoppes@gmail.com · +48 608 031 289</p></div></section><section class="sec"><div class="wrap-12"><div class="box-frame" style="grid-column:1/-1;">KRS: 0000547004 · NIP: 5482668985 · VAT Payer: No</div></div></section></main>
+  <main id="view-whatwedo" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>What We Do</h1><p>Four core Erasmus+ PIF pillars and eight official statutory objectives of CFOPPES (OID: E10424424).</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / 6;">
+        <h3 style="margin-top:0;">4 Core PIF Pillars &amp; Target Groups</h3>
+        <p class="about-p"><strong>01. Social Integration &amp; Health:</strong> therapy, DDA, Al-Anon, AA, mental health and disability support.</p>
+        <p class="about-p"><strong>02. Social Economy &amp; Employment:</strong> social enterprises &amp; cooperatives (WellDone, Lilai Design).</p>
+        <p class="about-p"><strong>03. Digital &amp; Civic Activation:</strong> Erasmus+ adult learning, digital literacy, ecology, Congress of Women.</p>
+        <p class="about-p"><strong>04. Systemic Support:</strong> training, IT tools, advocacy and PL–CZ cross-border coordination.</p>
+        <p class="about-p" style="margin-bottom:0;"><strong>Target Groups:</strong> Adults in crisis (25–65+), marginalized job seekers (18–60), women &amp; seniors (50+), NGO staff &amp; volunteers.</p>
+      </div>
+      <div class="card" style="grid-column:6 / 13;">
+        <h3 style="margin-top:0;">8 Official Statutory Objectives</h3>
+        <ol style="margin:0; padding-left:18px; font-size:13.5px; color:var(--muted); line-height:1.6;">
+          <li>Developing cooperation, operational standards, and shared identity among NGOs and social economy entities.</li>
+          <li>Defending the interests (advocacy) of NGOs and social economy organizations.</li>
+          <li>Promoting positive social attitudes toward the third sector and building a credible public image.</li>
+          <li>Reviewing and monitoring legislation affecting civic and social economy initiatives.</li>
+          <li>Fostering equal-footing cooperation with public administration at all levels and the business sector.</li>
+          <li>Supporting the operational activity and capacity of member organizations.</li>
+          <li>Representing federation members before public authorities and external stakeholders.</li>
+          <li>Establishing cooperation and experience exchange with national and international partners across the PL–CZ Euroregion.</li>
+        </ol>
+      </div>
+    </div></section>
+  </main>
 
-  <footer class="lofi-footer">
+  <main id="view-members" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Member NGOs &amp; Partners</h1><p>Directory of 17 documented member organizations across Cieszyn Silesia (personal mobile numbers omitted pending publication consent).</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div style="grid-column:1 / -1; display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+        <button class="f-btn active" onclick="filterMem('all',this)">All (17)</button>
+        <button class="f-btn" onclick="filterMem('NGO',this)">Associations / NGOs</button>
+        <button class="f-btn" onclick="filterMem('Foundation',this)">Foundations</button>
+        <button class="f-btn" onclick="filterMem('Social Economy',this)">Social Economy</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Organization</th><th>Category</th><th>Representative(s)</th><th>Focus &amp; Public Info</th></tr></thead><tbody id="memBody"></tbody></table></div>
+    </div></section>
+  </main>
+
+  <main id="view-membership" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Become a Federation Member</h1><p>Membership inquiry and application intake (official criteria pending Board confirmation).</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / 6;">
+        <h3>Membership Conditions &amp; Dues</h3>
+        <p class="about-p"><span class="todo-pill">[PENDING CONFIRMATION]</span></p>
+        <p class="about-p">Membership conditions, admission procedures, and any annual dues will be published here once formally confirmed by the CFOP Statutory Board.</p>
+        <p class="about-p" style="margin-bottom:0;">Eligible entities include associations (NGOs), foundations, social cooperatives, and cross-border civic partners active in Cieszyn Silesia.</p>
+      </div>
+      <div class="card" style="grid-column:7 / 13;">
+        <h3>Application Form</h3>
+        <input placeholder="Organization name" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--border);" />
+        <input placeholder="Contact email" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--border);" />
+        <button class="btn-lime" onclick="alert('Application received (v0.2 prototype)')">→ Submit Application</button>
+      </div>
+    </div></section>
+  </main>
+
+  <main id="view-docs" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Documents, Legislation &amp; Impact Data</h1><p>Verified institutional filings from Drive alongside documents pending official PDF upload.</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / 7; margin-bottom:16px;"><strong>Verified Scope:</strong> 17 Member Organizations · 4 PIF Pillars · 8 Statutory Objectives · OID E10424424</div>
+      <div class="card" style="grid-column:7 / 13; margin-bottom:16px;"><span class="todo-pill">[TODO: SVG Visualizations once annual financial figures are confirmed]</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Document</th><th>Category</th><th>Status / Format</th></tr></thead>
+        <tbody>
+          <tr><td>CFOP Institutional Profile &amp; Statutory Objectives</td><td>Governance</td><td>Verified · DOCX</td></tr>
+          <tr><td>Erasmus+ Partner Identification Form (PIF 2026, OID E10424424)</td><td>European Projects</td><td>Verified · DOCX</td></tr>
+          <tr><td>Member Organizations Directory (17 entities)</td><td>Membership</td><td>Verified · DOCX</td></tr>
+          <tr><td>Visegrad Fund ECOPRENEUR Application (#22620376)</td><td>Cross-Border Projects</td><td>Verified · PDF</td></tr>
+          <tr><td>CFOP Federation Statutes (Statut)</td><td>Statutes</td><td><span class="todo-pill">[Pending upload]</span></td></tr>
+          <tr><td>Annual &amp; Financial Reports</td><td>Transparency</td><td><span class="todo-pill">[Pending upload]</span></td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
+  </main>
+
+  <main id="view-events" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Projects, Events &amp; Workshops</h1><p>Visegrad Fund Project #22620376 — ECOPRENEUR: Ethical Digital Entrepreneurship for a Sustainable Future (01/10/2026 – 31/01/2027).</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / -1; margin-bottom:16px;">
+        <strong>Consortium:</strong> Applicant: <em>Laniakea, o.p.s.</em> (Kujavy 110, CZ, ID 02223414 · coord. Veronika Skorokhod) · Partner #1: <em>CFOPPES</em> (ul. Wałowa 4, Cieszyn, PL, ID 5482668985 · rep. Petr Kantor)
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date / Period</th><th>Location</th><th>Activity / Event</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>26–30 Oct 2026</td><td>Cieszyn, PL</td><td><strong>Ethical Digital Entrepreneurship Bootcamp</strong></td><td>3-day cross-border training for 40 CZ/PL youth + 4 youth leaders.</td></tr>
+          <tr><td>Nov–Dec 2026</td><td>Cross-Border PL–CZ</td><td><strong>Digital Ecology &amp; Sustainable Startup Labs + ECOPRENEUR Toolkit</strong></td><td>Workshop series &amp; open-access methodological manual (researcher: Marek Konieczny).</td></tr>
+          <tr><td>18 Jan 2027</td><td>Karviná, CZ</td><td><strong>Final Forum: Cross-border EcoPreneurship Forum</strong></td><td>Public closing event: Youth Innovation for a Sustainable Digital Future (facilitator: Kristýna Brancová).</td></tr>
+        </tbody>
+      </table></div>
+    </div></section>
+  </main>
+
+  <main id="view-portal" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Member Area (Extranet)</h1><p>Restricted workspace prototype for CFOP member entities.</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / 6;">
+        <input placeholder="member@ngo-cieszyn.org" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--border);" />
+        <button class="btn-lime" onclick="document.getElementById('pOut').style.display='block'">→ Enter Demo Extranet</button>
+        <div id="pOut" style="display:none; margin-top:12px; font-size:13px;">Unlocked: Board Minutes PDF · Draft Grant Call</div>
+      </div>
+    </div></section>
+  </main>
+
+  <main id="view-contacts" class="view">
+    <section class="sub-head"><div class="wrap-12"><h1>Contacts &amp; Legal Registry</h1><p>ul. Wałowa 4, 43-400 Cieszyn, Poland (contact point: ul. Zamkowa 3, Cieszyn) · cfoppes@gmail.com · +48 608 031 289</p></div></section>
+    <section class="sub-body"><div class="wrap-12">
+      <div class="card" style="grid-column:1 / -1;">
+        <strong>Legal Registry:</strong> KRS: 0000547004 · NIP: 5482668985 · Erasmus+ OID: E10424424 · VAT Payer: No<br>
+        <strong>Statutory Chairman:</strong> Petr Kantor (kantor@askcr.cz) · <strong>Project Manager (PIF):</strong> Marek Konieczny (markenedo@gmail.com)
+      </div>
+    </div></section>
+  </main>
+
+  <!-- FOOTER (#0d163c Navy foundation) -->
+  <footer class="hl-footer">
     <div class="wrap-12">
-      <div style="grid-column:1 / 6;">
-        <strong style="font-size:15px;">CFOP</strong>
-        <p style="font-size:12.5px; color:#aaa; margin:8px 0 0;">ul. Wałowa 4, 43-400 Cieszyn, Poland<br>cfoppes@gmail.com · +48 608 031 289</p>
+      <div class="ft-left">
+        <div style="display:inline-flex; align-items:center; gap:10px;">
+          <img src="assets/cfop_logo_star.png" alt="CFOP Logo" style="height:32px; width:auto; display:block; background:#fff; padding:4px; border-radius:4px;" />
+          <strong style="font-size:16px;">CFOP / CFOPPES</strong>
+        </div>
+        <p style="font-size:12.5px; color:rgba(255,255,255,0.72); margin:8px 0 0;">Cieszyn Federation of NGOs &amp; Social Economy Entities<br>ul. Wałowa 4, 43-400 Cieszyn, Poland · Contact point: ul. Zamkowa 3<br>cfoppes@gmail.com · +48 608 031 289 · Project Manager: Marek Konieczny (markenedo@gmail.com)</p>
       </div>
-      <div class="ft-cols">
-        <div><h4>Navigation</h4><ul><li><a onclick="go('whatwedo')">What We Do</a></li><li><a onclick="go('about')">About &amp; Governance</a></li><li><a onclick="go('members')">Member Directory</a></li><li><a onclick="go('docs')">Docs &amp; Stats</a></li></ul></div>
-        <div><h4>Registry &amp; Access</h4><ul><li>KRS: 0000547004 · NIP: 5482668985</li><li><a onclick="go('portal')">Member Extranet</a></li><li><a onclick="go('events')">Events &amp; Press</a></li><li><a onclick="go('contacts')">Contacts</a></li></ul></div>
+      <div class="ft-right">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a onclick="go('whatwedo')">What We Do</a></li>
+            <li><a onclick="go('about')">About &amp; Governance</a></li>
+            <li><a onclick="go('members')">Member Directory (17)</a></li>
+            <li><a onclick="go('docs')">Docs &amp; Stats</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Registry &amp; Access</h4>
+          <ul>
+            <li>KRS: 0000547004 · NIP: 5482668985 · OID: E10424424</li>
+            <li><a onclick="go('portal')">Member Extranet</a></li>
+            <li><a onclick="go('events')">Projects &amp; Events</a></li>
+            <li><a onclick="go('contacts')">Contacts</a></li>
+          </ul>
+        </div>
       </div>
-      <div style="grid-column:1 / -1; margin-top:32px; padding-top:14px; border-top:1px solid #333; font-size:12px; color:#888; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <span>© 2026 CFOP — Structural Wireframe (Stage 1)</span>
-        <span class="mono">[Next: Milestone 2 React/Vite Build]</span>
+      <div class="ft-bot">
+        <span>© 2026 CFOP — Prototype v0.2 (20% Complete)</span>
+        <span class="mono">[TODO: Cookie card + Newsletter modal + Full animations]</span>
       </div>
     </div>
   </footer>
@@ -512,6 +822,7 @@
       if (btn) btn.classList.add('active');
       document.getElementById('heroH1').textContent = I18N_H1[l] || I18N_H1.en;
     }
+
     function go(id) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const t = document.getElementById('view-' + id);
@@ -519,11 +830,12 @@
       document.querySelectorAll('#navLinks a').forEach(a => a.classList.toggle('active', a.dataset.v === id));
       window.scrollTo(0, 0);
     }
+
     const SLIDES = [
-      ['Shaping Cieszyn’s Cross-Border Social Economy Charter.', 'Connecting municipal leaders, NGOs, and social enterprises in Cieszyn and Český Těšín around shared procurement standards.', 'featured_charter_dusk.jpg'],
-      ['PL–CZ NGO Digital & AI Lab.', 'Practical capacity-building for non-profit coordinators across Cieszyn Silesia.', 'featured_conference_wide.jpg'],
-      ['Cross-Border Civic Forum.', 'Bringing Polish and Czech municipal desks together around shared standards.', 'banner_crossborder_collab.jpg'],
-      ['Open Member Extranet & Partner Network.', 'Shared repository for grant templates, legislative reviews, and board briefs.', 'about_workshop_ngo.jpg']
+      ['ECOPRENEUR — Ethical Digital Entrepreneurship (Visegrad Fund #22620376).', 'Cross-border project with Laniakea, o.p.s. (01/10/2026–31/01/2027), uniting 40 Polish & Czech youth and 4 youth leaders around ethical digital startups and sustainability.', 'featured_ecopreneur_bootcamp.jpg'],
+      ['Final Forum: Cross-Border EcoPreneurship Forum (18 Jan 2027, Karviná).', 'Public closing forum showcasing youth innovation, Digital Ecology Startup Labs, and the open-access ECOPRENEUR Toolkit for NGOs and youth workers.', 'featured_conference_wide.jpg'],
+      ['Erasmus+ Adult Education & Civic Activation (OID: E10424424).', 'Empowering women, seniors (50+), adults in crisis, and NGO staff across Cieszyn Silesia through digital literacy, social entrepreneurship, and European exchanges.', 'banner_crossborder_collab.jpg'],
+      ['17 Member Organizations Across Cieszyn Silesia.', 'Connecting associations, foundations, social cooperatives, and civic hubs — from Być Razem & Lilai Design to ZHP Cieszyn and Fundacja Laja.', 'about_workshop_ngo.jpg']
     ];
     let sIdx = 0;
     function moveSlide(d) {
@@ -531,37 +843,51 @@
       document.getElementById('cCount').textContent = '0' + (sIdx + 1) + ' / 04';
       document.getElementById('cTitle').textContent = SLIDES[sIdx][0];
       document.getElementById('cDesc').textContent = SLIDES[sIdx][1];
-      document.getElementById('cImg').textContent = '[SLIDE IMG: ' + SLIDES[sIdx][2] + ']';
+      document.getElementById('cImg').textContent = '[SLIDE PHOTO: ' + SLIDES[sIdx][2] + ']';
     }
+
     const WHAT = [
-      ['Advocacy & operational standards strengthen the voice of every member organization.', 'Developing cooperation standards, building a credible public image for NGOs, and defending member interests.', 'pillar_1_advocacy.jpg'],
-      ['Bridging Polish and Czech communities across the Olza River.', 'Partnering with Czech municipalities and Euroregion bodies on cross-border initiatives.', 'pillar_2_crossborder.jpg'],
-      ['Social entrepreneurship creates sustainable livelihoods and inclusive workplaces.', 'Empowering social cooperatives and inclusive employers across Cieszyn Silesia.', 'pillar_3_social_enterprise.jpg'],
-      ['Practical digital skills and training for non-profit coordinators.', 'AI, grant workflows, and capacity-building labs for local NGO teams.', 'pillar_4_digital_skills.jpg'],
-      ['Transparent governance and legislative monitoring.', 'Open statutes, annual reports, and policy analysis for non-profits.', 'pillar_5_heritage.jpg']
+      ['Social integration, mental health, and crisis support across Cieszyn.', 'Supporting adults in crisis (25–65+) through member organizations such as Klub Abstynentów „Familia” (therapy, DDA, Al-Anon, AA), „Więź”, and PSONI Koło w Cieszynie.', 'pillar_1_social_integration.jpg'],
+      ['Social entrepreneurship creating inclusive livelihoods and jobs.', 'Empowering marginalized job seekers (18–60) through social enterprises and cooperatives like „Być Razem” (WellDone brand) and Spółdzielnia Socjalna „Lilai Design”.', 'pillar_2_social_economy.jpg'],
+      ['Digital literacy, Erasmus+ adult learning, and civic engagement.', 'Activating women, seniors (50+), and youth via Erasmus+ initiatives (OID E10424424), Klub Kobiet Kreatywnych, media/IT tools, ecology, and the Congress of Women.', 'pillar_3_digital_civic.jpg'],
+      ['Advocacy, legislative monitoring, and cross-border PL–CZ cooperation.', 'Defending third-sector interests, reviewing legislation, setting cooperation standards, and representing member NGOs before public administration and business partners.', 'pillar_4_systemic_support.jpg']
     ];
     function pickWhat(i, btn) {
       document.querySelectorAll('.what-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('wTitle').textContent = WHAT[i][0];
       document.getElementById('wDesc').textContent = WHAT[i][1];
-      document.getElementById('wImg').textContent = '[3:4 PILLAR SLOT: ' + WHAT[i][2] + ']';
+      document.getElementById('wImg').innerHTML = '[3:4 PILLAR SLOT: ' + WHAT[i][2] + ']<br>[TODO: 440vh rising photo stack]';
     }
+
     const MEMBERS = [
-      { name: 'Cieszyn NGO Support Hub', cat: 'NGO', city: 'Cieszyn, PL', focus: 'Civic coordination & volunteering' },
-      { name: 'Spółdzielnia Socjalna Olza', cat: 'Social Enterprise', city: 'Cieszyn, PL', focus: 'Inclusive workshops & hospitality' },
-      { name: 'Slezské vzdělávací centrum s.r.o.', cat: 'CZ Cross-Border Partner', city: 'Karviná, CZ', focus: 'Digital skills & adult education' },
-      { name: 'OHK Karviná', cat: 'CZ Cross-Border Partner', city: 'Český Těšín, CZ', focus: 'Cross-border business & NGO bridge' },
-      { name: 'Pracownia Rzemiosła i Integracji', cat: 'Social Enterprise', city: 'Skoczów, PL', focus: 'Craft production & social inclusion' }
+      { name: 'Stowarzyszenie Klub Kobiet Kreatywnych', cat: 'NGO', rep: 'Roma Rojowska', focus: 'Adult education (Erasmus+, OID E10100462), women & 50+ activation, digital & green skills · klubkobietkreatywnych@gmail.com' },
+      { name: 'Stowarzyszenie Wspierania Inicjatyw Gospodarczych DELTA PARTNER', cat: 'NGO', rep: 'Bartosz Tyrna', focus: 'Regional economic development, EU funds management, public-private-NGO bridge · deltapartner.pl' },
+      { name: 'Stowarzyszenie na Rzecz Odnowy i Współistnienia Kultur „SAŁASZ”', cat: 'NGO', rep: 'Bogdan Słupczyński, Tomasz Mrozek', focus: 'Intercultural dialogue (PL–UA & PL–CZ border), folk heritage, youth exchanges & theatre' },
+      { name: 'Cieszyńskie Stowarzyszenie Ochrony Zdrowia Psychicznego „Więź”', cat: 'NGO', rep: 'Anna Kowalic', focus: 'Mental health day-support center in Cieszyn, ergotherapy & psychosocial rehabilitation · wiez.cieszyn.pl' },
+      { name: 'Stowarzyszenie Pomocy Wzajemnej „Być Razem”', cat: 'NGO', rep: 'Mariusz Andrukiewicz', focus: 'Public-benefit NGO (OPP): crisis shelter, support for violence survivors, homelessness & youth at risk · fundacjabycrazem.pl' },
+      { name: 'Fundacja Rozwoju Przedsiębiorczości Społecznej „Być Razem”', cat: 'Social Economy', rep: 'Mariusz Andrukiewicz', focus: 'Multi-sector social enterprise (WellDone design brand), employment for long-term unemployed · welldone.co' },
+      { name: 'Cieszyńskie Stowarzyszenie Klub Abstynentów „Familia”', cat: 'NGO', rep: 'Anna Marszałek, Leszek Szurman', focus: 'Municipal-cofinanced addiction recovery, psychological support, DDA, Al-Anon & AA groups' },
+      { name: 'Fundacja Kultury Audiowizualnej „Strefa Szarej”', cat: 'Foundation', rep: 'Joanna Rzepka-Dziedzic', focus: 'Visual arts, audiovisual culture, Galeria Szara & Pracownia Dobrych Praktyk UL Kultury' },
+      { name: 'Polskie Stowarzyszenie na Rzecz Osób z Niepełnosprawnością Intelektualną (PSONI) Koło w Cieszynie', cat: 'NGO', rep: 'Elżbieta Waliczek', focus: 'Rehabilitation, special education & day-support center for persons with intellectual disabilities' },
+      { name: 'Fundacja Laja', cat: 'Foundation', rep: 'Michał Królikowski', focus: 'Young creators, tea culture (Čajovna Laja at Cieszyn Castle) & multicultural projects · laja.pl' },
+      { name: 'Stowarzyszenie Kulturalno-Sportowe TROTYL', cat: 'NGO', rep: 'Bartosz Szuszkiewicz', focus: 'Sports, healthy lifestyle & community tournaments for children, youth & adults' },
+      { name: 'Fundacja Zdrowia Śląska Cieszyńskiego', cat: 'Foundation', rep: 'Bernard Andrzejewski', focus: 'Fundraising & donor mobilization for hospital equipment and district healthcare infrastructure' },
+      { name: 'Hufiec Ziemi Cieszyńskiej ZHP', cat: 'NGO', rep: 'hm. Joanna Brenicka', focus: 'Cieszyn Scout District (ZHP): camps, non-formal education & youth volunteering · cieszyn.zhp.pl' },
+      { name: 'Spółdzielnia Socjalna „Lilai Design”', cat: 'Social Economy', rep: 'Ewa Michalczyk', focus: 'Social cooperative in textile production, tailoring, design & laundry for labor reintegration' },
+      { name: 'Stowarzyszenie Transgranicznego Centrum Wolontariatu', cat: 'NGO', rep: 'Michał Paluch', focus: 'Volunteer training & coordination of cross-border PL–CZ initiatives (via CFOP, ul. Zamkowa 3)' },
+      { name: 'Cieszyńskie Stowarzyszenie Oświatowe', cat: 'NGO', rep: 'Stanisław Kasztura', focus: 'Civic education initiatives, school & teacher partnerships, intergenerational projects' },
+      { name: 'Stowarzyszenie im. Stanisława Brzozowskiego (Świetlica Krytyki Politycznej w Cieszynie)', cat: 'NGO', rep: 'Joanna Wawreczka, Agnieszka Muras', focus: 'Community center, public debates, human rights, equality & vulnerable group advocacy · krytykapolityczna.pl' }
     ];
     let memF = 'all';
-    function filterMem(c, btn) { memF = c; btn.parentElement.querySelectorAll('.btn-outline').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderMem(); }
+    function filterMem(c, btn) { memF = c; btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderMem(); }
     function renderMem() {
       const b = document.getElementById('memBody'); if (!b) return;
       b.innerHTML = MEMBERS.filter(m => memF === 'all' || m.cat === memF)
-        .map(m => `<tr><td><strong>${m.name}</strong></td><td>${m.cat}</td><td>${m.city}</td><td>${m.focus}</td></tr>`).join('');
+        .map(m => `<tr><td><strong>${m.name}</strong></td><td>${m.cat}</td><td>${m.rep}</td><td>${m.focus}</td></tr>`).join('');
     }
     renderMem();
+
     function tick() {
       const now = new Date();
       document.querySelectorAll('.clock-time[data-tz]').forEach(el => {
