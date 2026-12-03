@@ -4,7 +4,7 @@ Official repository for the **CFOP** (*Cieszyńska Federacja Organizacji Pozarz�
 
 ## Repository Structure
 
-- `wireframe/cfop_wireframe.html` — Stage 2 static structural prototype with design tokens, official CFOP star mark (`wireframe/assets/cfop_logo_star.png`), and verified CFOP content (17 member organizations, OID `E10424424`, 4 PIF pillars, 8 statutory objectives, and Visegrad Fund *ECOPRENEUR* `#22620376`; opens directly in any browser without a build step).
+- `wireframe/cfop_wireframe.html` — Interactive structural prototype with hero photography (`wireframe/assets/hero_cieszyn_civic.jpg`), design tokens, official CFOP star mark (`wireframe/assets/cfop_logo_star.png`), and verified CFOP content (17 member organizations, OID `E10424424`, 4 PIF pillars, 8 statutory objectives, and Visegrad Fund *ECOPRENEUR* `#22620376`; opens directly in any browser without a build step).
 - `docs/` — Project documentation, planning, architecture notes, and client sign-off materials:
   - `01_CLIENT_RESPONSE_EMAIL.md` — Project status summary and response notes.
   - `02_PROJECT_ROADMAP_AND_STATUS.md` — Done vs. mocked vs. planned inventory and Milestone 1–5 schedule.

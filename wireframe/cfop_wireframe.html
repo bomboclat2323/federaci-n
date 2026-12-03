@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFOP — Structural Prototype &amp; Design Tokens (v0.2)</title>
+  <title>CFOP — Structural Prototype &amp; Hero Preview</title>
   <link rel="icon" type="image/png" href="assets/cfop_logo_star.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +34,7 @@
     .mono { font-family: "Fira Code", monospace; }
     a { color: inherit; text-decoration: none; cursor: pointer; }
     button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
 
     .wrap-12 {
       width: 100%;
@@ -43,20 +44,22 @@
       column-gap: 14px;
     }
 
-    /* WIP Status Ribbon (20% Build Marker) */
+    /* Prototype Status Ribbon */
     .wip-ribbon {
       background: #111;
       color: #fff;
       font-family: "Fira Code", monospace;
-      font-size: 11px;
-      padding: 5px 16px;
+      font-size: 10.5px;
+      padding: 4px 16px;
+      height: 26px;
+      overflow: hidden;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 8px;
       border-bottom: 1px solid #333;
     }
+    .wip-ribbon > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wip-badge {
       background: var(--lime);
       color: var(--ink);
@@ -65,7 +68,7 @@
       border-radius: 2px;
     }
 
-    /* Tag dot + basic buttons (v0.2 first-pass tokens) */
+    /* Tag dot + basic buttons */
     .tag-dot {
       display: inline-flex;
       align-items: center;
@@ -124,7 +127,7 @@
       opacity: 0.85;
     }
 
-    /* Placeholder Photo Frame (no real photography integrated yet at 20%) */
+    /* Placeholder Photo Frame (About portraits & inner sections pending) */
     .ph-box {
       position: relative;
       background: #eceef2;
@@ -163,7 +166,7 @@
       border-color: rgba(255,255,255,0.25);
     }
 
-    /* Navbar (56px structure, simplified links without mega-dropdowns yet) */
+    /* Navbar (56px sticky white bar, adaptive hero mode pending) */
     .nav-bar {
       position: sticky;
       top: 0;
@@ -210,18 +213,21 @@
     }
     .lang-box button.active { background: var(--lime); color: var(--ink); }
 
-    /* SEC 0: HERO (100svh navy wireframe-gradient stage, photography pending) */
+    /* SEC 0: HERO (Cieszyn twilight photo integrated) */
     .hero {
-      min-height: calc(100svh - 86px);
-      background: linear-gradient(160deg, var(--navy) 0%, #19244f 100%);
-      color: #fff;
+      position: relative;
+      height: calc(100svh - 82px);
+      min-height: 520px;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 0 72px;
+      align-items: flex-end;
+      padding-bottom: 72px;
+      color: #fff;
+      background: var(--navy);
     }
-    .hero-top-note { grid-column: 1 / 13; margin-bottom: 24px; }
-    .hero-ph { grid-column: 1 / 13; height: 220px; margin-bottom: 28px; }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(60%); }
+    .hero-grid { position: relative; z-index: 2; width: 100%; row-gap: 28px; }
     .hero-tag { grid-column: 1 / 4; padding-top: 8px; }
     .hero-h1 { grid-column: 7 / 13; }
     .hero-h1 h1 {
@@ -232,7 +238,7 @@
       letter-spacing: -0.025em;
     }
 
-    /* SEC 1: ABOUT US (Two-tone sticky + 2x 3:4 portrait placeholders) */
+    /* SEC 1: ABOUT US (Two-tone sticky + 2x 3:4 portrait placeholders pending) */
     .about-sec { padding: 88px 0; background: #fff; border-bottom: 1px solid var(--border); }
     .about-sticky { grid-column: 1 / 5; position: sticky; top: 80px; align-self: start; }
     .about-sticky h2 {
@@ -298,7 +304,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* SEC 4: WHAT WE DO (5-item hairline index + 1 placeholder frame) */
+    /* SEC 4: WHAT WE DO (4-pillar hairline index + 1 placeholder frame) */
     .what-sec { background: #fff; padding: 88px 0; border-bottom: 1px solid var(--border); }
     .what-tag { grid-column: 1 / 4; }
     .what-mid { grid-column: 4 / 8; padding-right: 24px; }
@@ -321,7 +327,7 @@
     .what-tab.active { color: var(--ink); font-weight: 600; border-top-color: var(--ink); }
     .what-right { grid-column: 8 / 13; }
 
-    /* SEC 5: OUR IMPACT (Static dark bands v0.2, sticky 100vh + count-up pending) */
+    /* SEC 5: OUR IMPACT (Static dark bands, sticky 100vh + count-up pending) */
     .impact-band {
       background: #171d2c;
       color: #fff;
@@ -401,8 +407,8 @@
 
   <!-- WIP PROGRESS RIBBON -->
   <div class="wip-ribbon">
-    <div><span class="wip-badge">BUILD 20%</span> CFOP v0.2 — Design Tokens + Grid Foundation (Photography, Sticky Scroll &amp; Preloader Pending)</div>
-    <div class="mono">Stage 2 · Verified CFOP Content &amp; Brand Mark</div>
+    <div><span class="wip-badge">PROTOTYPE</span> CFOP — Hero Photography Integrated (About Portraits, Carousel, Commitments &amp; What-We-Do Photos Pending)</div>
+    <div class="mono">Verified CFOP Content &amp; Brand Mark</div>
   </div>
 
   <!-- NAVBAR (56px, tokens applied, mega-dropdowns pending) -->
@@ -435,16 +441,12 @@
   <!-- ==================== VIEW: HOME ==================== -->
   <main id="view-home" class="view active">
 
-    <!-- HERO -->
+    <!-- HERO (Real full-bleed twilight bridge photo integrated!) -->
     <section class="hero">
-      <div class="wrap-12">
-        <div class="hero-top-note">
-          <span class="todo-pill">[20% STAGE] Navy palette + Manrope 52px scale applied · [TODO: Full-bleed twilight bridge photo + 4-layer preloader]</span>
-        </div>
-        <div class="ph-box dark hero-ph">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.4"/><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.4"/></svg>
-          <div class="ph-label">[HERO MEDIA SLOT: hero_cieszyn_civic.jpg | 100svh full-bleed background]</div>
-        </div>
+      <div class="hero-media">
+        <img src="./assets/hero_cieszyn_civic.jpg" alt="Cieszyn and Český Těšín borderland bridge at twilight" />
+      </div>
+      <div class="wrap-12 hero-grid">
         <div class="hero-tag"><span class="tag-dot">Welcome</span></div>
         <div class="hero-h1">
           <h1 id="heroH1">Building Cieszyn’s civic future. One NGO, one social enterprise, one partnership at a time.</h1>
@@ -455,13 +457,13 @@
       </div>
     </section>
 
-    <!-- ABOUT US -->
+    <!-- ABOUT US (3:4 portraits still in placeholder state) -->
     <section class="about-sec">
       <div class="wrap-12">
         <div class="about-sticky">
           <span class="tag-dot">About Us</span>
           <h2>Cieszyn Silesia<span>NGO Federation</span></h2>
-          <span class="todo-pill">[Sticky Left Active · Photos Pending]</span>
+          <span class="todo-pill">[Sticky Left Active · Portraits Pending]</span>
         </div>
 
         <div class="about-right">
@@ -472,14 +474,14 @@
             <div>
               <div class="ph-box" style="aspect-ratio:3/4;">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
-                <div class="ph-label">[3:4 PORTRAIT]<br>about_chair_portrait.jpg</div>
+                <div class="ph-label">[PHOTO PENDING: 3:4 PORTRAIT — about_chair_portrait.jpg]</div>
               </div>
               <div class="portrait-cap">Petr Kantor — Statutory Chairman</div>
             </div>
             <div>
               <div class="ph-box" style="aspect-ratio:3/4;">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
-                <div class="ph-label">[3:4 PORTRAIT]<br>about_coordinator_portrait.jpg</div>
+                <div class="ph-label">[PHOTO PENDING: 3:4 PORTRAIT — about_coordinator_portrait.jpg]</div>
               </div>
               <div class="portrait-cap">Cross-Border NGO &amp; Social Economy Team</div>
             </div>
@@ -491,7 +493,7 @@
       </div>
     </section>
 
-    <!-- FEATURED CAROUSEL -->
+    <!-- FEATURED CAROUSEL (Photo slot pending) -->
     <section class="carousel-sec">
       <div class="carousel-box">
         <div class="carousel-top">
@@ -511,25 +513,25 @@
           <div class="c-right">
             <div class="ph-box dark" style="height:260px;">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/></svg>
-              <div class="ph-label" id="cImg">[SLIDE PHOTO: featured_ecopreneur_bootcamp.jpg]</div>
+              <div class="ph-label" id="cImg">[SLIDE PHOTO PENDING: featured_ecopreneur_bootcamp.jpg]</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- OUR COMMITMENTS -->
+    <!-- OUR COMMITMENTS (Banner photo still WIP) -->
     <section class="commit-sec">
       <div class="wrap-12">
         <div class="commit-tag"><span class="tag-dot">Our Commitments</span></div>
         <div class="commit-body">
           <h2>Grounded in cooperation. Focused on communities. Fuelled by social innovation. CFOP exists to empower Cieszyn Silesia’s civic ecosystem today, tomorrow, and for decades to come.</h2>
-          <span class="todo-pill">[TODO: Full-bleed banner_crossborder_collab.jpg + scroll parallax]</span>
+          <span class="todo-pill">[Banner photo banner_crossborder_collab.jpg PENDING]</span>
         </div>
       </div>
     </section>
 
-    <!-- WHAT WE DO -->
+    <!-- WHAT WE DO (Photo placeholder) -->
     <section class="what-sec" id="whatSec">
       <div class="wrap-12">
         <div class="what-tag"><span class="tag-dot">What we do</span></div>
@@ -548,7 +550,7 @@
         <div class="what-right">
           <div class="ph-box" style="aspect-ratio:3/4; max-height:480px;">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
-            <div class="ph-label" id="wImg">[3:4 PILLAR SLOT: pillar_1_social_integration.jpg]<br>[TODO: 440vh rising photo stack]</div>
+            <div class="ph-label" id="wImg">[PILLAR PHOTO PENDING: pillar_1_social_integration.jpg]</div>
           </div>
         </div>
       </div>
@@ -558,7 +560,7 @@
     <section class="impact-band">
       <div class="wrap-12">
         <div class="imp-rule"></div>
-        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 1/3 · Photo + Count-up TBD]</span></div>
+        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 1/3 · Photo + Count-up PENDING]</span></div>
         <div class="imp-metrics">
           <div><div class="imp-num">17</div><div class="imp-desc">Documented member NGOs &amp; social economy entities in Cieszyn Silesia.</div></div>
           <div><div class="imp-num">8</div><div class="imp-desc">Official statutory objectives covering advocacy, standards, legislation &amp; cooperation.</div></div>
@@ -570,7 +572,7 @@
     <section class="impact-band">
       <div class="wrap-12">
         <div class="imp-rule"></div>
-        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 2/3 · Photo + Count-up TBD]</span></div>
+        <div class="imp-tag"><span class="tag-dot">Our Impact</span><br><br><span class="todo-pill">[Slide 2/3 · Photo + Count-up PENDING]</span></div>
         <div class="imp-metrics">
           <div><div class="imp-num">4</div><div class="imp-desc">Core PIF activity pillars: Social Integration, Social Economy, Digital Activation &amp; Systemic Support.</div></div>
           <div><div class="imp-num">40</div><div class="imp-desc">Polish &amp; Czech youth in the ECOPRENEUR Bootcamp in Cieszyn (#22620376).</div></div>
@@ -617,7 +619,7 @@
           <p class="about-p" style="margin-top:14px;">Operating across the Polish–Czech Euroregion of Cieszyn Silesia and European partner networks.</p>
           <div class="ph-box" style="width:250px; height:140px; margin-top:18px;">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100" stroke="#b5bac6" stroke-width="0.6"/><line x1="100" y1="0" x2="0" y2="100" stroke="#b5bac6" stroke-width="0.6"/></svg>
-            <div class="ph-label">[HUB CARD SLOT: PL–CZ Flag SVG]</div>
+            <div class="ph-label">[HUB CARD SLOT: PL–CZ Flag SVG PENDING]</div>
           </div>
         </div>
         <div class="loc-right">
@@ -712,7 +714,7 @@
         <h3>Application Form</h3>
         <input placeholder="Organization name" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--border);" />
         <input placeholder="Contact email" style="width:100%; padding:8px; margin-bottom:8px; border:1px solid var(--border);" />
-        <button class="btn-lime" onclick="alert('Application received (v0.2 prototype)')">→ Submit Application</button>
+        <button class="btn-lime" onclick="alert('Application received (prototype)')">→ Submit Application</button>
       </div>
     </div></section>
   </main>
@@ -805,8 +807,8 @@
         </div>
       </div>
       <div class="ft-bot">
-        <span>© 2026 CFOP — Prototype v0.2 (20% Complete)</span>
-        <span class="mono">[TODO: Cookie card + Newsletter modal + Full animations]</span>
+        <span>© 2026 CFOP — Interactive Structural Prototype</span>
+        <span class="mono">[Pending: Inner Section Photos + Adaptive Nav + Cookie Notice]</span>
       </div>
     </div>
   </footer>
@@ -843,7 +845,7 @@
       document.getElementById('cCount').textContent = '0' + (sIdx + 1) + ' / 04';
       document.getElementById('cTitle').textContent = SLIDES[sIdx][0];
       document.getElementById('cDesc').textContent = SLIDES[sIdx][1];
-      document.getElementById('cImg').textContent = '[SLIDE PHOTO: ' + SLIDES[sIdx][2] + ']';
+      document.getElementById('cImg').textContent = '[SLIDE PHOTO PENDING: ' + SLIDES[sIdx][2] + ']';
     }
 
     const WHAT = [
@@ -857,7 +859,7 @@
       btn.classList.add('active');
       document.getElementById('wTitle').textContent = WHAT[i][0];
       document.getElementById('wDesc').textContent = WHAT[i][1];
-      document.getElementById('wImg').innerHTML = '[3:4 PILLAR SLOT: ' + WHAT[i][2] + ']<br>[TODO: 440vh rising photo stack]';
+      document.getElementById('wImg').textContent = '[PILLAR PHOTO PENDING: ' + WHAT[i][2] + ']';
     }
 
     const MEMBERS = [
